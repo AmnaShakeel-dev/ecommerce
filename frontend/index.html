@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Online Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-shopping-bag"></i> ShopEase
+        </div>
+        <div class="nav-search">
+            <input type="text" id="searchInput" placeholder="Search products...">
+            <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="cart.html"><i class="fas fa-cart-shopping"></i> Cart
+                <span class="cart-badge" id="cartCount">0</span>
+            </a>
+            <a href="login.html" id="loginBtn"><i class="fas fa-user"></i> Login</a>
+            <a href="#" id="logoutBtn" style="display:none" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to ShopEase</h1>
+            <p>Discover amazing products at unbeatable prices</p>
+            <button onclick="document.getElementById('productsSection').scrollIntoView()">
+                Shop Now <i class="fas fa-arrow-down"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filters" id="productsSection">
+        <div class="filter-container">
+            <select id="categoryFilter" onchange="filterProducts()">
+                <option value="">All Categories</option>
+                <option value="electronics">Electronics</option>
+                <option value="clothing">Clothing</option>
+                <option value="food">Food</option>
+                <option value="books">Books</option>
+                <option value="other">Other</option>
+            </select>
+            <select id="sortFilter" onchange="filterProducts()">
+                <option value="">Sort By</option>
+                <option value="price_low">Price: Low to High</option>
+                <option value="price_high">Price: High to Low</option>
+                <option value="newest">Newest First</option>
+                <option value="rating">Top Rated</option>
+            </select>
+            <input type="number" id="minPrice" placeholder="Min Price" onchange="filterProducts()">
+            <input type="number" id="maxPrice" placeholder="Max Price" onchange="filterProducts()">
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <h2>Our Products</h2>
+        <div class="products-grid" id="productsGrid">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Loading products...
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

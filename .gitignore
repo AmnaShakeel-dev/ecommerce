@@ -1,0 +1,13 @@
+# Environment variables - NEVER push to GitHub
+.env
+
+# Dependencies - not needed on GitHub
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

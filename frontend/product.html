@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - ShopEase</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="index.html"><i class="fas fa-shopping-bag"></i> ShopEase</a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="cart.html"><i class="fas fa-cart-shopping"></i> Cart
+                <span class="cart-badge" id="cartCount">0</span>
+            </a>
+            <a href="login.html" id="loginBtn"><i class="fas fa-user"></i> Login</a>
+            <a href="#" id="logoutBtn" style="display:none" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <!-- Product Detail -->
+    <div class="product-detail-container" id="productDetail">
+        <div class="loading">
+            <i class="fas fa-spinner fa-spin"></i> Loading product...
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="reviews-container" id="reviewsSection" style="display:none">
+        <h3><i class="fas fa-star"></i> Customer Reviews</h3>
+        <div id="reviewsList"></div>
+
+        <!-- Add Review -->
+        <div class="add-review" id="addReviewForm" style="display:none">
+            <h4>Write a Review</h4>
+            <div class="star-rating">
+                <span onclick="setRating(1)">&#9733;</span>
+                <span onclick="setRating(2)">&#9733;</span>
+                <span onclick="setRating(3)">&#9733;</span>
+                <span onclick="setRating(4)">&#9733;</span>
+                <span onclick="setRating(5)">&#9733;</span>
+            </div>
+            <textarea id="reviewComment" placeholder="Write your review here..."></textarea>
+            <button class="btn-primary" onclick="submitReview()">
+                <i class="fas fa-paper-plane"></i> Submit Review
+            </button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
